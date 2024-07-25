@@ -15,16 +15,15 @@ import java.util.Random;
  */
 public class FileUtils1 {
 
-
-    private final static String PARENT_ACTIVITY = "StandAcActivity";
-    private final static String PARENT_ACTIVITY_FILENAME = "com.bytedance.sdk.ac." + PARENT_ACTIVITY ;
-
-
-    private static String themeName="EmAcyStyle";
-
+    private static final String name =   "bxsj";
+    private static final String packageName = "com.qxx.banxiaws";
+    private final static String PARENT_ACTIVITY = "LandILActivity";
+    private final static String PARENT_ACTIVITY_FILENAME = "com.bytedance.sdk.il.stub." + PARENT_ACTIVITY ;
+    private static String themeName="KingBxStyle";
 
 
-    public static void createDictionaryFile(String name, String packageName, int activityNum, String themeName) {
+
+    public static void createDictionaryFile() {
         String packageNameFile = packageName + ".activity";
         String path = "lib_flavors" + File.separator + "src" + File.separator + name + File.separator + "java" + File.separator + packageNameFile.replace('.', File.separatorChar);
         File directory = new File(path);
@@ -55,7 +54,7 @@ public class FileUtils1 {
             }
             String taskAffinity = capitalizeFirstLetter(name);
             // 在文件夹内创建20个文件
-            for (int i = 0; i < activityNum; i++) {
+            for (int i = 0; i < 50; i++) {
                 String xxxActivity = generateXxx() + "Activity";
                 String fileName = xxxActivity + ".java";
                 fileNameAll.append(xxxActivity).append(",");
@@ -65,7 +64,7 @@ public class FileUtils1 {
                 String fileContent = "package " + packageNameFile + ";\n\n" +
                         "import " + PARENT_ACTIVITY_FILENAME + ";\n" +
 //                        "import " + packageName + ".R;\n\n" +
-                        "import com.ys.peaswalk.R;\n\n" +
+                        "import com.songh.clean.R;\n\n" +
                         "public class " + xxxActivity + " extends " + PARENT_ACTIVITY + " {\n\n" +
                         "    @Override\n" +
                         "    public int customTheme() {\n" +
@@ -84,7 +83,7 @@ public class FileUtils1 {
                         "        <activity\n" +
                                 "            android:name=\"" + packageNameFile + "." + xxxActivity + "\"\n" +
                                 "            android:exported=\"true\"\n" +
-//                                "            android:theme=\"@style/EmptyAcStyle\"\n" +
+                                "            android:theme=\"@style/"+themeName+"\"\n" +
                                 "            android:taskAffinity=\"" + packageNameFile + "." + taskAffinity + "Activity\"\n" +
                                 "            android:windowSoftInputMode=\"adjustResize|stateHidden\" />\n";
                 androidManifestItmesBuilder.append(androidManifestItme);

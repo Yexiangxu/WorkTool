@@ -1,4 +1,4 @@
-package com.lazyxu.renamehelp.qrename;
+package com.lazyxu.renamehelp.qrenameback;
 
 import java.io.IOException;
 import java.io.PrintWriter;

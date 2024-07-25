@@ -9,7 +9,7 @@ import java.util.Map;
 public class RenameTxt {
 
 
-    private static String folderPath = "D:\\work\\unified_wifi";
+    private static String folderPath = "D:\\work\\change\\unified_wifi";
 
 
     public static void main(String[] args) {
@@ -73,42 +73,43 @@ public class RenameTxt {
 //        map.put("launcher.webp", "splash.webp");
 
         HashMap<String, String> mapwifi = new HashMap<String, String>();
-//        mapwifi.put("selector_tab_color.xml", "selector_wi_tab_color.xml");
-//        mapwifi.put("hw_menu1.xml", "sh_wf_menu1.xml");
-//        mapwifi.put("hw_menu2.xml", "sh_wf_menu2.xml");
-//        mapwifi.put("hw_menu3.xml", "sh_wf_menu3.xml");
-//        mapwifi.put("hw_menu4.xml", "sh_wf_menu4.xml");
-//        mapwifi.put("shape_circle_7dp.xml", "shape_white_7dp.xml");
-//        mapwifi.put("svg_hw_about_us.xml", "sh_svg_wi_about_us.xml");
-//        mapwifi.put("svg_hw_clear_cache.xml", "sh_svg_wi_clear_cache.xml");
-//        mapwifi.put("svg_hw_contact_us.xml", "sh_svg_wi_contact_us.xml");
-//        mapwifi.put("svg_hw_tab1.xml", "sh_svg_wi_tab1.xml");
-//        mapwifi.put("svg_hw_tab1_p.xml", "sh_svg_wi_tab1_p.xml");
-//        mapwifi.put("svg_hw_tab2.xml", "sh_svg_wi_tab2.xml");
-//        mapwifi.put("svg_hw_tab2_p.xml", "sh_svg_wi_tab2_p.xml");
-//        mapwifi.put("svg_hw_tab3.xml", "sh_svg_wi_tab3.xml");
-//        mapwifi.put("svg_hw_tab3_p.xml", "sh_svg_wi_tab3_p.xml");
-//        mapwifi.put("svg_hw_tab4.xml", "sh_svg_wi_tab4.xml");
-//        mapwifi.put("svg_hw_tab4_p.xml", "sh_svg_wi_tab4_p.xml");
-//        mapwifi.put("review_user_center_fragment.xml", "wi_fragment_mycenter.xml");
-//        mapwifi.put("hwmain_fragment.xml", "wi_fragment_mainhome.xml");
-//        mapwifi.put("hlwf_pointer.png", "hlwf_wi_pointer.png");
-//        mapwifi.put("hlwf_speedometer.png", "hlwf_wi_speedmeter.png");
-//        mapwifi.put("hw_user_center_bg.webp", "wi_usercenter_bg.webp");
-//        mapwifi.put("password_invisible.png", "wi_password_close.png");
-//        mapwifi.put("password_visible.png", "wi_password_open.png");
-//        mapwifi.put("pointer.png", "wi_pointer.png");
-//        mapwifi.put("speedometer.png", "wi_speedter.png");
-//        mapwifi.put("top_receive_bg.png", "wi_topreceive_bg.png");
-//        mapwifi.put("check_false.png", "check_wi_false.png");
-//        mapwifi.put("check_true.png", "check_wi_true.png");
-//        mapwifi.put("close_black_bg.webp", "close_wf_blackbg.webp");
-//        mapwifi.put("icon_camera.webp", "wi_camera.webp");
-//        mapwifi.put("icon_head_man.webp", "wi_headman.webp");
-//        mapwifi.put("icon_head_woman.webp", "wi_headwoman.webp");
-//        mapwifi.put("mine_menu_next.webp", "menu_next.webp");
-//        mapwifi.put("dialog_back_title.webp", "wi_baoxiang_title.webp");
-//        mapwifi.put("light_yellow_bg.png", "wi_lightyellow_bg.png");
+        mapwifi.put("selector_tab_color.xml", "selector_wi_tab_color.xml");
+        mapwifi.put("hw_menu1.xml", "sh_wf_menu1.xml");
+        mapwifi.put("hw_menu2.xml", "sh_wf_menu2.xml");
+        mapwifi.put("hw_menu3.xml", "sh_wf_menu3.xml");
+        mapwifi.put("hw_menu4.xml", "sh_wf_menu4.xml");
+        mapwifi.put("shape_circle_7dp.xml", "shape_white_7dp.xml");
+        mapwifi.put("svg_hw_about_us.xml", "sh_svg_wi_about_us.xml");
+        mapwifi.put("svg_hw_clear_cache.xml", "sh_svg_wi_clear_cache.xml");
+        mapwifi.put("svg_hw_contact_us.xml", "sh_svg_wi_contact_us.xml");
+        mapwifi.put("svg_hw_tab1.xml", "sh_svg_wi_tab1.xml");
+        mapwifi.put("svg_hw_tab1_p.xml", "sh_svg_wi_tab1_p.xml");
+        mapwifi.put("svg_hw_tab2.xml", "sh_svg_wi_tab2.xml");
+        mapwifi.put("svg_hw_tab2_p.xml", "sh_svg_wi_tab2_p.xml");
+        mapwifi.put("svg_hw_tab3.xml", "sh_svg_wi_tab3.xml");
+        mapwifi.put("svg_hw_tab3_p.xml", "sh_svg_wi_tab3_p.xml");
+        mapwifi.put("svg_hw_tab4.xml", "sh_svg_wi_tab4.xml");
+        mapwifi.put("svg_hw_tab4_p.xml", "sh_svg_wi_tab4_p.xml");
+        mapwifi.put("review_user_center_fragment.xml", "wi_fragment_mycenter.xml");
+        mapwifi.put("hwmain_fragment.xml", "wi_fragment_mainhome.xml");
+
+        mapwifi.put("hlwf_pointer.png", "hlwf_wi_pointer.png");
+        mapwifi.put("hlwf_speedometer.png", "hlwf_wi_speedmeter.png");
+        mapwifi.put("hw_user_center_bg.webp", "wi_usercenter_bg.webp");
+        mapwifi.put("password_invisible.png", "wi_password_close.png");
+        mapwifi.put("password_visible.png", "wi_password_open.png");
+        mapwifi.put("pointer.png", "wi_pointer.png");
+        mapwifi.put("speedometer.png", "wi_speedter.png");
+        mapwifi.put("top_receive_bg.png", "wi_topreceive_bg.png");
+        mapwifi.put("check_false.png", "check_wi_false.png");
+        mapwifi.put("check_true.png", "check_wi_true.png");
+        mapwifi.put("close_black_bg.webp", "close_wf_blackbg.webp");
+        mapwifi.put("icon_camera.webp", "wi_camera.webp");
+        mapwifi.put("icon_head_man.webp", "wi_headman.webp");
+        mapwifi.put("icon_head_woman.webp", "wi_headwoman.webp");
+        mapwifi.put("mine_menu_next.webp", "menu_next.webp");
+        mapwifi.put("dialog_back_title.webp", "wi_baoxiang_title.webp");
+        mapwifi.put("light_yellow_bg.png", "wi_lightyellow_bg.png");
 
         mapwifi.put("bg_security_center_soft_one.webp", "wf_wi_securitycenter_bg.webp");
         mapwifi.put("hlwf_home_net_test.webp", "wi_home_nettest.webp");
@@ -135,9 +136,6 @@ public class RenameTxt {
         mapwifi.put("qyny_wifi_level_3_key.png", "wi_level3_key.png");
         mapwifi.put("pointer1.webp", "wi_pointerone.webp");
         mapwifi.put("speedometer1.webp", "wi_speedmeter1.webp");
-        mapwifi.put("hw_user_center_bg.webp", "wi_usercenter_bg.webp");
-        mapwifi.put("check_true.png", "check_wi_true.png");
-        mapwifi.put("check_false.png", "check_wi_false.png");
         mapwifi.put("wifi_circle.png", "wi_circle.png");
         mapwifi.put("wifi_connect_back.png", "connect_wi_back.png");
         mapwifi.put("wifi_connect_fail.png", "connect_wi_fail.png");

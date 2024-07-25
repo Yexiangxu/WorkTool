@@ -1,4 +1,4 @@
-package com.lazyxu.renamehelp.qrename;
+package com.lazyxu.renamehelp.qrenameback;
 
 import com.lazyxu.renamehelp.FileUtils;
 
@@ -15,8 +15,9 @@ public class QRenameUtils {
     public static void renameBack(String folderPath) {
         HashMap<String, String> mapContent = new HashMap<String, String>();
         mapContent.put("com.songh.clean", "com.ys.peaswalk");
-        mapContent.put("com.songh.common", "com.zm.module");
-        mapContent.put("com.songh.module", "com.zm.common");
+        mapContent.put("com.songh.common", "com.zm.common");
+        mapContent.put("com.songh.module", "com.zm.module");
+        mapContent.put("com.songh.sh", "com.zm.sport_zy");
         mapContent.put("anim_loading", "loading_rotate");
 
         mapContent.put("tab_title", "tab_name");
@@ -31,11 +32,15 @@ public class QRenameUtils {
         mapContent.put("sh_svg_contact_us", "svg_hw_contact_us");
         mapContent.put("@drawable/menu_next", "@drawable/mine_menu_next");
         mapContent.put("shape_mine_user_bg", "shape_user_head");
+        mapContent.put("mine_menu_arrow", "mine_menu_next");
+
         for (Map.Entry<String, String> entry : mapContent.entrySet()) {
             String key = entry.getKey();
             String value = entry.getValue();
             Log.show("查找需要替换的txt内容，替换前: " + key + ", 替换后: " + value);
             FileUtils.replaceTextInFile(folderPath, key, value);
+//            Log.show("查找需要替换的txt内容，替换前: " + value + ", 替换后: " + key);
+//            FileUtils.replaceTextInFile(folderPath, value, key);
         }
 
         HashMap<String, String> map = new HashMap<String, String>();
@@ -105,6 +110,32 @@ public class QRenameUtils {
             System.out.println("Key: " + value + ", Value: " + key);
             boolean hasTargetFile = FileUtils.renameFileTxt(folderPath, value, key);
             Log.show("是否找到目标文件" + value + "：" + hasTargetFile);
+//            System.out.println("Key: " + key + ", Value: " + value);
+//            boolean hasTargetFile = FileUtils.renameFileTxt(folderPath, key, value);
+//            Log.show("是否找到目标文件" + key + "：" + hasTargetFile);
+        }
+
+        HashMap<String, String> mapDelete = new HashMap<String, String>();
+        mapDelete.put("ic_redrain_close.png", "");
+        mapDelete.put("lock.png", "");
+        mapDelete.put("network.png", "");
+
+        mapDelete.put("mine_menu_arrow.webp", "");
+        mapDelete.put("feedback_edit_bg.webp", "");
+
+        mapDelete.put("home_wifi_fast.webp", "");
+        mapDelete.put("network_signal.png", "");
+
+        mapDelete.put("agconnect-services.json", "");
+        mapDelete.put("Activity-alias.xml", "");
+
+
+        for (Map.Entry<String, String> entry : mapDelete.entrySet()) {
+            String key = entry.getKey();
+            String value = entry.getValue();
+            System.out.println("Key: " + key + ", Value: " + value);
+            boolean hasTargetFile = FileUtils.deleteFileInFolder(folderPath, key);
+            System.out.println("是否找到目标文件"+key+"：" + hasTargetFile);
         }
     }
 

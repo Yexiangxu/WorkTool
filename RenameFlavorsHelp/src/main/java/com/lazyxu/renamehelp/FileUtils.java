@@ -1,6 +1,6 @@
 package com.lazyxu.renamehelp;
 
-import com.lazyxu.renamehelp.qrename.Log;
+import com.lazyxu.renamehelp.qrenameback.Log;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -12,11 +12,8 @@ import java.io.IOException;
 public class FileUtils {
     /**
      * txt中内容 替换
-     * @param folderPath
-     * @param before
-     * @param after
      */
-    public static void replaceTextInFile(String folderPath, String before, String after) {
+    public synchronized static void replaceTextInFile(String folderPath, String before, String after) {
         File folder = new File(folderPath);
         if (folder.exists() && folder.isDirectory()) {
             File[] files = folder.listFiles();
@@ -31,7 +28,6 @@ public class FileUtils {
                             replaceTextInFile(file,before,after);
                         }
                     }else {
-//                        Log.show("过滤掉 "+file);
                     }
                 }
             }
@@ -39,11 +35,38 @@ public class FileUtils {
             Log.show("指定路径不是一个有效的文件夹。");
         }
     }
-    private static boolean isExcludedFolder(File folder) {
-        String folderName = folder.getName();
-        return folderName.startsWith(".") || folderName.equals("gradle");
+    /**
+     * 文件名 重命名
+     */
+    public synchronized static boolean renameFileTxt(String folderPath, String targetFileName, String newName) {
+        File folder = new File(folderPath);
+        if (!folder.isDirectory()) {
+            Log.show("给定的路径不是一个文件夹");
+            return false;
+        }
+        File[] files = folder.listFiles();
+        if (files != null) {
+            for (File file : files) {
+                if (file.isDirectory()) {
+                    if (renameFileTxt(file.getAbsolutePath(), targetFileName, newName)) {
+                        return true;
+                    }
+                } else {
+                    if (file.getName().equals(targetFileName)) {
+                        Log.show("找到了要重命名的文件 filepath=" + file.getAbsolutePath()+",newName="+newName);
+                        file.renameTo(new File(file.getParent(), newName));
+                    }
+                }
+            }
+        }
+        return false;
     }
-    private static void replaceTextInFile(File file,String before,String after) {
+
+    private synchronized static boolean isExcludedFolder(File folder) {
+        String folderName = folder.getName();
+        return folderName.startsWith(".") || folderName.equals("gradle")|| folderName.equals("build")|| folderName.equals("libs")|| folderName.contains("ssp_default_config_tool");
+    }
+    private synchronized static void replaceTextInFile(File file,String before,String after) {
         try {
             // 读取文件内容
             BufferedReader reader = new BufferedReader(new FileReader(file));
@@ -70,47 +93,9 @@ public class FileUtils {
             Log.show("发生IO异常: " + e.getMessage());
         }
     }
-    /**
-     * 文件名 重命名
-     * @param folderPath
-     * @param targetFileName
-     * @param newName
-     * @return
-     */
-    public static boolean renameFileTxt(String folderPath, String targetFileName, String newName) {
-        File folder = new File(folderPath);
-        if (!folder.isDirectory()) {
-            Log.show("给定的路径不是一个文件夹");
-            return false;
-        }
-        File[] files = folder.listFiles();
-        if (files != null) {
-            for (File file : files) {
-                if (file.isDirectory()) {
-                    if (renameFileTxt(file.getAbsolutePath(), targetFileName, newName)) {
-                        return true;
-                    }
-                } else {
-                    if (file.getName().equals(targetFileName)) {
-                        Log.show("找到了要重命名的文件 filepath=" + file.getAbsolutePath()+",newName="+newName);
-                        file.renameTo(new File(file.getParent(), newName));
-                    }
-                }
-            }
-        }
-        return false;
-    }
 
 
-
-
-
-
-
-
-
-
-    public static boolean renameFile(String folderPath, String targetFileName, String newName) {
+    public synchronized static boolean renameFile(String folderPath, String targetFileName, String newName) {
         File folder = new File(folderPath);
         if (!folder.isDirectory()) {
             System.out.println("给定的路径不是一个文件夹");
@@ -141,7 +126,7 @@ public class FileUtils {
         return false;
     }
 
-    public static boolean renameTxtInFolder(String folderPath, String targetFileName, String newName) {
+    public synchronized static boolean renameTxtInFolder(String folderPath, String targetFileName, String newName) {
         File folder = new File(folderPath);
         if (!folder.isDirectory()) {
             System.out.println("给定的路径不是一个文件夹");
@@ -165,7 +150,7 @@ public class FileUtils {
         }
         return false;
     }
-    public static boolean deleteFileInFolder(String folderPath, String targetFileName) {
+    public synchronized static boolean deleteFileInFolder(String folderPath, String targetFileName) {
         File folder = new File(folderPath);
         if (!folder.isDirectory()) {
             System.out.println("给定的路径不是一个文件夹");
@@ -189,5 +174,4 @@ public class FileUtils {
         }
         return false;
     }
-
 }

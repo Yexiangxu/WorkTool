@@ -1,6 +1,4 @@
-package com.lazyxu.renamehelp.qrename;
-
-import com.lazyxu.renamehelp.FileUtils;
+package com.lazyxu.renamehelp.qrenameback;
 
 import java.awt.FlowLayout;
 import java.awt.Font;
@@ -12,8 +10,6 @@ import java.awt.dnd.DropTargetDropEvent;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
-import java.util.HashMap;
-import java.util.Map;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
