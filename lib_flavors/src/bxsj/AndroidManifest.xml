@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+
+
+
+
+        <activity
+            android:name="com.qxx.banxiaws.activity.YnakxxzcActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.HklhdiActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.EewxdsccuActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.MzzrxActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.OjomlzhActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.AyjjmauahActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.BwcgfbsstActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.EqzvzowlabActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.CvhwlkiActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.VyrvnwActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.AaxpgqetvwActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.XiaqrqqActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.BtjdmtzsgActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.YtvaxipwjActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.WeklActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.GfadvActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.JbljActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.OxhbActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.YabuhkrnActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.OjhdekActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.WadcojbqActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.RfxpzynpmbActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.IcjjgapActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.HicqelbActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.EyzaActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.KnzaduszqActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.SswpnActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.JsmmbActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.DwzeefActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.LdtkrwzActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.IztodxiActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.YcktActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.PvedbspActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.PsfsActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.OhwmpActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.CtfzdActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.EimwsgActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.YvvacxActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.JupcozlActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.YekdtrzlgrActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.FyhfpbzActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.TipprrActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.MwcacpnActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.VceuduoulActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.HwjjuwaActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.RyksgfgActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.PzyuqrlhddActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.DtcwwjActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.GeancActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.qxx.banxiaws.activity.JxrxlActivity"
+            android:exported="true"
+            android:theme="@style/KingBxStyle"
+            android:taskAffinity="com.qxx.banxiaws.activity.VtpnoActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+
+
+
+
+    </application>
+</manifest>
+
+<!--
+
+SYH_ACTIVITY_NAME="YnakxxzcActivity,HklhdiActivity,EewxdsccuActivity,MzzrxActivity,OjomlzhActivity,AyjjmauahActivity,BwcgfbsstActivity,EqzvzowlabActivity,CvhwlkiActivity,VyrvnwActivity,AaxpgqetvwActivity,XiaqrqqActivity,BtjdmtzsgActivity,YtvaxipwjActivity,WeklActivity,GfadvActivity,JbljActivity,OxhbActivity,YabuhkrnActivity,OjhdekActivity,WadcojbqActivity,RfxpzynpmbActivity,IcjjgapActivity,HicqelbActivity,EyzaActivity,KnzaduszqActivity,SswpnActivity,JsmmbActivity,DwzeefActivity,LdtkrwzActivity,IztodxiActivity,YcktActivity,PvedbspActivity,PsfsActivity,OhwmpActivity,CtfzdActivity,EimwsgActivity,YvvacxActivity,JupcozlActivity,YekdtrzlgrActivity,FyhfpbzActivity,TipprrActivity,MwcacpnActivity,VceuduoulActivity,HwjjuwaActivity,RyksgfgActivity,PzyuqrlhddActivity,DtcwwjActivity,GeancActivity,JxrxlActivity"
+
+-->
