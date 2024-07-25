@@ -274,8 +274,8 @@ public class QRenameUtils {
                 mapContent.put("wifi_chose_sq_cl_true.png", "wifi_chose_cl_true.png");
                 mapContent.put("mine_usercenter_sq_hj_bg.webp", "mine_usercenter_cl_bg.webp");
                 for (Map.Entry<String, String> entry : mapContent.entrySet()) {
-                    String key = entry.getKey();
-                    String value = entry.getValue();
+                    String key = entry.getValue();
+                    String value = entry.getKey();
                     boolean hasTargetFile = FileUtils.renameFileTxt(folderPath, key, value);
                     int keyIndex = key.lastIndexOf(".");
                     int valueIndex = value.lastIndexOf(".");
@@ -333,40 +333,40 @@ public class QRenameUtils {
                 mapTxt.put("CleanClWtBatteryStyle", "CleanClBatteryStyle");
                 mapTxt.put("CbWtClPasswordStyle", "CbClPasswordStyle");
                 for (Map.Entry<String, String> entry : mapTxt.entrySet()) {
-                    String key = entry.getKey();
-                    String value = entry.getValue();
+                    String key = entry.getValue();
+                    String value = entry.getKey();
                     Log.show("查找需要替换的txt内容，替换前: " + key + ", 替换后: " + value);
                     FileUtils.replaceTextInFile(folderPath, key, value);
                 }
             }
         });
-        executorService.execute(new Runnable() {
-            @Override
-            public void run() {
-                HashMap<String, String> fileMap = new HashMap<String, String>();
-                fileMap.put("com.songh.lib_sy", "com.hengcl.lib_profit");
-                fileMap.put("com.songh.sh", "com.hengcl.shcl");
-                fileMap.put("com.songh.share", "com.hengcl.sharecl");
-                fileMap.put("com.songh.module.mine", "com.hengcl.module.minecl");
-                fileMap.put("com.songh.module.clean", "com.hengcl.module.cleancl");
-                fileMap.put("com.songh.lib_setting", "com.heng.setcl");
-                fileMap.put("com.songh.lib_common", "com.heng.commoncl");
-                fileMap.put("com.songh.common", "com.heng.commoncl");
-
-                fileMap.put("com.songh.baseres", "com.hengcl.baseclres");
-                fileMap.put("com.songh.repres", "com.hengcl.repres");
-                fileMap.put("com.songh.clean", "com.hengcl.cleanc");
-
-
-                for (Map.Entry<String, String> fileEntry : fileMap.entrySet()) {
-                    String key = fileEntry.getKey();
-                    String value = fileEntry.getValue();
-                    Log.show("查找需要替换的txt内容，替换前: " + key + ", 替换后: " + value);
-                    FileUtils.replaceTextInFile(folderPath, key, value);
-                    DirectoryUtil.renameAndDeletePackageDirectory(folderPath, key, value);
-                }
-            }
-        });
+//        executorService.execute(new Runnable() {
+//            @Override
+//            public void run() {
+//                HashMap<String, String> fileMap = new HashMap<String, String>();
+//                fileMap.put("com.songh.lib_sy", "com.hengcl.lib_profit");
+//                fileMap.put("com.songh.sh", "com.hengcl.shcl");
+//                fileMap.put("com.songh.share", "com.hengcl.sharecl");
+//                fileMap.put("com.songh.module.mine", "com.hengcl.module.minecl");
+//                fileMap.put("com.songh.module.clean", "com.hengcl.module.cleancl");
+//                fileMap.put("com.songh.lib_setting", "com.heng.setcl");
+//                fileMap.put("com.songh.lib_common", "com.heng.commoncl");
+//                fileMap.put("com.songh.common", "com.heng.commoncl");
+//
+//                fileMap.put("com.songh.baseres", "com.hengcl.baseclres");
+//                fileMap.put("com.songh.repres", "com.hengcl.repres");
+//                fileMap.put("com.songh.clean", "com.hengcl.cleanc");
+//
+//
+//                for (Map.Entry<String, String> fileEntry : fileMap.entrySet()) {
+//                    String key = fileEntry.getKey();
+//                    String value = fileEntry.getValue();
+//                    Log.show("查找需要替换的txt内容，替换前: " + key + ", 替换后: " + value);
+//                    FileUtils.replaceTextInFile(folderPath, key, value);
+//                    DirectoryUtil.renameAndDeletePackageDirectory(folderPath, key, value);
+//                }
+//            }
+//        });
         Log.show("关闭线程池，不再接受新任务，但会执行完所有已提交的任务");
         executorService.shutdown();
     }
