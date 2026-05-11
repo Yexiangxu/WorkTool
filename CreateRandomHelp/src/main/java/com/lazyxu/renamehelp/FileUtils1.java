@@ -15,11 +15,11 @@ import java.util.Random;
  */
 public class FileUtils1 {
 
-    private static final String name =   "bxsj";
-    private static final String packageName = "com.qxx.banxiaws";
-    private final static String PARENT_ACTIVITY = "LandILActivity";
-    private final static String PARENT_ACTIVITY_FILENAME = "com.bytedance.sdk.il.stub." + PARENT_ACTIVITY ;
-    private static String themeName="KingBxStyle";
+    private static final String name =   "xhdl";
+    private static final String packageName = "com.scs.xhaidl";
+    private final static String PARENT_ACTIVITY = "DandDaActivity";
+    private final static String PARENT_ACTIVITY_FILENAME = "com.ol.activity." + PARENT_ACTIVITY ;
+    private static String themeName="XhdlStyle";
 
 
 
@@ -64,10 +64,10 @@ public class FileUtils1 {
                 String fileContent = "package " + packageNameFile + ";\n\n" +
                         "import " + PARENT_ACTIVITY_FILENAME + ";\n" +
 //                        "import " + packageName + ".R;\n\n" +
-                        "import com.songh.clean.R;\n\n" +
+                        "import com.fen.step.R;\n\n" +
                         "public class " + xxxActivity + " extends " + PARENT_ACTIVITY + " {\n\n" +
                         "    @Override\n" +
-                        "    public int customTheme() {\n" +
+                        "    public int diyTheme() {\n" +
                         "        return R.style." + themeName  + ";\n"+
                         "    }" +
                         "\n\n" +

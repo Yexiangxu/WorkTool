@@ -14,50 +14,9 @@ public class ProguardDictionary {
 	public static void main(String[] args){
 		ProguardDictionary.createDictionaryFile();
 	}
-
-	//每个代理包都需要把这个前缀改成自己独有的
-	//商业化:syh
-//	public static final String prefix = "bkhlc";
-
-//	public static final String prefix = "king_qmck_audit";
-//	public static final String prefix = "llch";
-
-//	public static final String prefix = "test0Oo";
-//	public static final String prefix = "gpc";
-//	public static final String prefix = "syh";
-//	public static final String prefix = "bkhl";
-
-	//播放：psk  录制：rsk  二维码:qsk  控制器：ctr
-//	public static final String prefix = "psk";
-//	public static final String prefix = "rsk";
-//	public static final String prefix = "qsk";
-//	public static final String prefix = "ctr";
-//	public static final String prefix = "imt";
-
-//	public static final String prefix = "cnyd";
-//	public static final String prefix = "hhk";
-
-	//deviceUtils
-//	public static final String prefix = "deut";
-
-	//b68
-//	public static final String prefix = "bse";
-	//新版动态加载SDK
-//	public static final String prefix = "nyc";
-
-
-//	public static final String prefix = "pwh";//hw-hwp003（You Wallpaper）
-//	public static final String prefix = ".,hjb";//hw-HJB005（Energy Steps）
-//	public static final String prefix = ".,wpb";//hw-HJB005（Energy Steps）
-//	public static final String prefix = "qcrc.,";//hw-HSC008（Energy Steps）
-//	public static final String prefix = "qpsg";//hw-HSC009（Energy Steps）
-	public static final String prefix = "dddl";//hw-HSC010（Energy Steps）
-
+	public static final String prefix = "zzhx";//hw-HSC010（Energy Steps）
 	public static final boolean isApp = false;
-
-
 	public static final int version = 1;
-// prefix + "_packageDictionary.txt";
 	private static final String packageFileName =  "packageDictionary.txt"; //建议生成500个三个字符的字符串
 	private static final String classFileName = "classDictionary.txt"; //建议生成500个四个字符的字符串
 	private static final String methodFileName =  "methodDictionary.txt"; //建议生成5000个五个字符的字符串（包括方法、常量以及变量）
@@ -65,9 +24,7 @@ public class ProguardDictionary {
 	private static final int packageCount = isApp ? 1000 : 500;
 	private static final int classCount = isApp ? 3000 : 1000;
 	private static final int methodCount = 5000;
-
 	private static final String path = "./dictionary";//C:\Users\admin\Desktop\混淆操作目录\混淆文件生成
-
 	//普通方式
 	private static final String KEY = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 	private static final Object[] packageNums = new Object[]{packageFileName, packageCount, 5};
