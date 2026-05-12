@@ -1,4 +1,4 @@
-package com.tools.dictionary.creator;
+package com.tools.creator;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;

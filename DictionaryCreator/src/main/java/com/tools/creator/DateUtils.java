@@ -1,10 +1,4 @@
-package com.tools.dictionary.creator;
-
-import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.TimeZone;
+package com.tools.creator;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;

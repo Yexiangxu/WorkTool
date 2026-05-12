@@ -1,4 +1,4 @@
-package com.tools.dictionary.creator;
+package com.tools.creator;
 
 import java.io.File;
 import java.io.FileOutputStream;

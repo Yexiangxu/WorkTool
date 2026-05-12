@@ -6,8 +6,22 @@ java {
     sourceCompatibility = JavaVersion.VERSION_1_8
     targetCompatibility = JavaVersion.VERSION_1_8
 }
+repositories {
+    mavenCentral()
+}
+dependencies {
+    implementation 'com.hankcs:hanlp:portable-1.8.2'
+    // ✅ 新增：解决证书警告必须的库（最重要）
+    implementation 'org.bouncycastle:bcprov-jdk18on:1.78.1'
+    implementation 'org.bouncycastle:bcpkix-jdk18on:1.78.1'
+}
 jar {
     manifest {
-        attributes 'Main-Class': 'com.tools.dictionary.creator.ProguardDictionaryTool'
+        attributes 'Main-Class': 'com.tools.creator.jks.NewJks'
     }
 }
+//jar {
+//    manifest {
+//        attributes 'Main-Class': 'com.tools.creator.ProguardDictionaryTool'
+//    }
+//}
