@@ -1,13 +1,7 @@
 package com.tools.creator.jks;
 
 import com.tools.creator.jks.utils.LocationUtils;
-import org.bouncycastle.asn1.x500.X500Name;
-import org.bouncycastle.asn1.x509.SubjectPublicKeyInfo;
-import org.bouncycastle.cert.jcajce.JcaX509CertificateConverter;
-import org.bouncycastle.cert.jcajce.JcaX509v3CertificateBuilder;
-import org.bouncycastle.operator.ContentSigner;
-import org.bouncycastle.operator.jcajce.JcaContentSignerBuilder;
-import org.bouncycastle.jce.provider.BouncyCastleProvider;
+import sun.security.x509.*;
 
 import javax.swing.*;
 import java.awt.*;
@@ -25,7 +19,6 @@ import java.security.KeyPairGenerator;
 import java.security.KeyStore;
 import java.security.MessageDigest;
 import java.security.PrivateKey;
-import java.security.Security;
 import java.security.cert.X509Certificate;
 import java.security.interfaces.RSAPublicKey;
 import java.util.ArrayList;
@@ -35,34 +28,26 @@ import java.util.Random;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+@SuppressWarnings("sunapi")
 public class NewJks extends JFrame {
 
     private static final Logger LOGGER = Logger.getLogger(NewJks.class.getName());
-
     private static final String DEFAULT_OUT_PATH = new File("").getAbsolutePath() + File.separator + "zm签名文件" + File.separator;
-    private static final String DEFAULT_CONFIG_PATH = new File("").getAbsolutePath() + File.separator + "jks_info.txt" ;
-
+    private static final String DEFAULT_CONFIG_PATH = new File("").getAbsolutePath() + File.separator + "jks_info.txt";
     private static final String STORE_PASSWORD = "qwertyuiop";
     private static final String KEY_PASSWORD = "qwertyuiop";
     private static final int VALIDITY_DAYS = 36500;
     private static final String KEY_ALGORITHM = "RSA";
     private static final String SIGNATURE_ALGORITHM = "SHA256withRSA";
     private static final int KEY_SIZE = 2048;
-
     private static final int RANDOM_NAME_MIN = 3;
     private static final int RANDOM_NAME_MAX = 5;
     private static final Random RANDOM = new Random();
 
-    // 全局只注册一次BC提供者，大幅提速
-    static {
-        if (Security.getProvider(BouncyCastleProvider.PROVIDER_NAME) == null) {
-            Security.addProvider(new BouncyCastleProvider());
-        }
-    }
-
     static class ProjectItem {
         String projectFull;
         String projectCode;
+
         public ProjectItem(String full, String code) {
             this.projectFull = full;
             this.projectCode = code;
@@ -73,12 +58,6 @@ public class NewJks extends JFrame {
     private JTextField tfOutPath;
 
     public NewJks() {
-//        try {
-//            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-//        } catch (Exception e) {
-//            e.printStackTrace();
-//        }
-
         setTitle("JKS批量签名生成工具");
         setSize(680, 350);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
@@ -112,13 +91,13 @@ public class NewJks extends JFrame {
         btnGen.setContentAreaFilled(true);
         btnGen.setBorderPainted(false);
         btnGen.setMaximumSize(new Dimension(600, 45));
+        // ✅【修复】正确的按钮点击事件
         btnGen.addActionListener(this::doGenerate);
 
         mainPanel.add(labConfig);
         mainPanel.add(Box.createVerticalStrut(5));
         mainPanel.add(tfConfigPath);
         mainPanel.add(Box.createVerticalStrut(15));
-
         mainPanel.add(labOut);
         mainPanel.add(Box.createVerticalStrut(5));
         mainPanel.add(tfOutPath);
@@ -145,17 +124,28 @@ public class NewJks extends JFrame {
         }));
     }
 
+    // ====================== 【已修复】两个 ===== 之间的内容 100% 不生成 ======================
     private void readSingleTxt(File file, List<ProjectItem> list) throws IOException {
         try (BufferedReader br = new BufferedReader(new InputStreamReader(new FileInputStream(file), "UTF-8"))) {
             String line;
+            boolean inIgnoreBlock = false;
+
             while ((line = br.readLine()) != null) {
                 line = line.trim();
-                if (line.isEmpty() || line.startsWith("#")) continue;
+
+                if (line.startsWith("===============================")) {
+                    inIgnoreBlock = !inIgnoreBlock;
+                    continue;
+                }
+
+                if (inIgnoreBlock) continue;
+                if (line.isEmpty()) continue;
+                if (line.startsWith("#")) continue;
+
                 String[] parts = line.split("\\s+");
-                if (parts.length < 2) continue;
-                String full = parts[0];
-                String code = parts[1];
-                if (full.contains("-")) list.add(new ProjectItem(full, code));
+                if (parts.length >= 2) {
+                    list.add(new ProjectItem(parts[0], parts[1]));
+                }
             }
         }
     }
@@ -167,8 +157,9 @@ public class NewJks extends JFrame {
 
         if (target.isDirectory()) {
             File[] files = target.listFiles((f, n) -> n.toLowerCase().endsWith(".txt"));
-            if (files == null || files.length == 0) throw new IOException("文件夹内无txt文件");
-            for (File f : files) readSingleTxt(f, list);
+            if (files != null && files.length > 0) {
+                for (File f : files) readSingleTxt(f, list);
+            }
         } else {
             readSingleTxt(target, list);
         }
@@ -178,6 +169,7 @@ public class NewJks extends JFrame {
     private void doGenerate(ActionEvent e) {
         String config = tfConfigPath.getText().trim();
         String out = tfOutPath.getText().trim();
+
         if (config.isEmpty()) config = DEFAULT_CONFIG_PATH;
         if (out.isEmpty()) out = DEFAULT_OUT_PATH;
         if (!out.endsWith(File.separator)) out += File.separator;
@@ -228,7 +220,7 @@ public class NewJks extends JFrame {
                     "✅ 生成完成\n" +
                             "总项目数：" + total + "\n" +
                             "已生成：" + succ + "\n" +
-                            "已跳过（重复）：" + skip);
+                            "已跳过：" + skip);
 
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, "失败：" + ex.getMessage());
@@ -243,38 +235,39 @@ public class NewJks extends JFrame {
         String province = (String) provinces[RANDOM.nextInt(provinces.length)];
         String[] cities = LocationUtils.PROVINCE_CITY_MAP.get(province);
         String city = cities[RANDOM.nextInt(cities.length)];
-        // 标准ST字段，BC不报错
-        return "CN=" + alias + ", OU=" + ou + ", O=" + o + ", L=" + city + ", ST=" + province + ", C=CN";
+        return "CN=" + alias + ", OU=" + ou + ", O=" + o + ", L=" + city + ", S=" + province + ", C=CN";
     }
 
     private static String randomLowercase(int min, int max) {
         int len = min + RANDOM.nextInt(max - min + 1);
         StringBuilder sb = new StringBuilder(len);
-        for (int i = 0; i < len; i++) sb.append((char) ('a' + RANDOM.nextInt(26)));
+        for (int i = 0; i < len; i++) {
+            sb.append((char) ('a' + RANDOM.nextInt(26)));
+        }
         return sb.toString();
     }
 
     private X509Certificate generateCertificate(String dn, KeyPair keyPair) throws Exception {
-        long now = System.currentTimeMillis();
-        Date start = new Date(now);
-        Date end = new Date(now + (long) VALIDITY_DAYS * 86400000L);
-        BigInteger serial = BigInteger.valueOf(now);
-
         X500Name x500Name = new X500Name(dn);
-        SubjectPublicKeyInfo pubKeyInfo = SubjectPublicKeyInfo.getInstance(keyPair.getPublic().getEncoded());
+        Date start = new Date();
+        Date end = new Date(start.getTime() + (long) VALIDITY_DAYS * 86400000L);
 
-        JcaX509v3CertificateBuilder builder = new JcaX509v3CertificateBuilder(
-                x500Name, serial, start, end, x500Name, keyPair.getPublic()
-        );
+        CertificateValidity validity = new CertificateValidity(start, end);
+        CertificateSerialNumber serial = new CertificateSerialNumber(BigInteger.valueOf(start.getTime()));
+        AlgorithmId algId = AlgorithmId.get(SIGNATURE_ALGORITHM);
 
-        // 指定BC提供者，不自动探测，提速
-        ContentSigner signer = new JcaContentSignerBuilder(SIGNATURE_ALGORITHM)
-                .setProvider(BouncyCastleProvider.PROVIDER_NAME)
-                .build(keyPair.getPrivate());
+        X509CertInfo info = new X509CertInfo();
+        info.set(X509CertInfo.VERSION, new CertificateVersion(CertificateVersion.V3));
+        info.set(X509CertInfo.SERIAL_NUMBER, serial);
+        info.set(X509CertInfo.SUBJECT, x500Name);
+        info.set(X509CertInfo.ISSUER, x500Name);
+        info.set(X509CertInfo.VALIDITY, validity);
+        info.set(X509CertInfo.KEY, new CertificateX509Key(keyPair.getPublic()));
+        info.set(X509CertInfo.ALGORITHM_ID, new CertificateAlgorithmId(algId));
 
-        return new JcaX509CertificateConverter()
-                .setProvider(BouncyCastleProvider.PROVIDER_NAME)
-                .getCertificate(builder.build(signer));
+        X509CertImpl cert = new X509CertImpl(info);
+        cert.sign(keyPair.getPrivate(), SIGNATURE_ALGORITHM);
+        return cert;
     }
 
     private String bytes2Hex(byte[] bytes, boolean upper, boolean colon) {
@@ -297,7 +290,6 @@ public class NewJks extends JFrame {
         String wxSign = "";
         try {
             byte[] certEncoded = cert.getEncoded();
-
             MessageDigest md = MessageDigest.getInstance("MD5");
             byte[] md5Bytes = md.digest(certEncoded);
             md5 = bytes2Hex(md5Bytes, true, true);
@@ -308,7 +300,6 @@ public class NewJks extends JFrame {
 
             MessageDigest sh256 = MessageDigest.getInstance("SHA-256");
             sha256 = bytes2Hex(sh256.digest(certEncoded), true, true);
-
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -343,7 +334,7 @@ public class NewJks extends JFrame {
             Field field = System.class.getDeclaredField("encoding");
             field.setAccessible(true);
             field.set(null, "UTF-8");
-        } catch (Exception e) { }
+        } catch (Exception e) {}
 
         SwingUtilities.invokeLater(() -> new NewJks().setVisible(true));
     }
