@@ -3,11 +3,11 @@ package com.tools.creator.jks;
 import com.tools.creator.jks.utils.LocationUtils;
 import org.bouncycastle.asn1.x500.X500Name;
 import org.bouncycastle.asn1.x509.SubjectPublicKeyInfo;
-import org.bouncycastle.cert.X509CertificateHolder;
 import org.bouncycastle.cert.jcajce.JcaX509CertificateConverter;
 import org.bouncycastle.cert.jcajce.JcaX509v3CertificateBuilder;
 import org.bouncycastle.operator.ContentSigner;
 import org.bouncycastle.operator.jcajce.JcaContentSignerBuilder;
+import org.bouncycastle.jce.provider.BouncyCastleProvider;
 
 import javax.swing.*;
 import java.awt.*;
@@ -25,6 +25,7 @@ import java.security.KeyPairGenerator;
 import java.security.KeyStore;
 import java.security.MessageDigest;
 import java.security.PrivateKey;
+import java.security.Security;
 import java.security.cert.X509Certificate;
 import java.security.interfaces.RSAPublicKey;
 import java.util.ArrayList;
@@ -52,6 +53,13 @@ public class NewJks extends JFrame {
     private static final int RANDOM_NAME_MAX = 5;
     private static final Random RANDOM = new Random();
 
+    // 全局只注册一次BC提供者，大幅提速
+    static {
+        if (Security.getProvider(BouncyCastleProvider.PROVIDER_NAME) == null) {
+            Security.addProvider(new BouncyCastleProvider());
+        }
+    }
+
     static class ProjectItem {
         String projectFull;
         String projectCode;
@@ -65,11 +73,11 @@ public class NewJks extends JFrame {
     private JTextField tfOutPath;
 
     public NewJks() {
-        try {
-            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+//        try {
+//            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//        }
 
         setTitle("JKS批量签名生成工具");
         setSize(680, 350);
@@ -228,7 +236,6 @@ public class NewJks extends JFrame {
         }
     }
 
-    // ======================== 【修复】S= → ST= ========================
     private String getDefaultDn(String alias) {
         String ou = randomLowercase(RANDOM_NAME_MIN, RANDOM_NAME_MAX);
         String o = randomLowercase(RANDOM_NAME_MIN, RANDOM_NAME_MAX);
@@ -236,8 +243,7 @@ public class NewJks extends JFrame {
         String province = (String) provinces[RANDOM.nextInt(provinces.length)];
         String[] cities = LocationUtils.PROVINCE_CITY_MAP.get(province);
         String city = cities[RANDOM.nextInt(cities.length)];
-
-        // ✅ 修复：S= 改成 ST= （BouncyCastle 标准）
+        // 标准ST字段，BC不报错
         return "CN=" + alias + ", OU=" + ou + ", O=" + o + ", L=" + city + ", ST=" + province + ", C=CN";
     }
 
@@ -248,7 +254,6 @@ public class NewJks extends JFrame {
         return sb.toString();
     }
 
-    // ======================== BouncyCastle 证书生成（无警告） ========================
     private X509Certificate generateCertificate(String dn, KeyPair keyPair) throws Exception {
         long now = System.currentTimeMillis();
         Date start = new Date(now);
@@ -262,10 +267,14 @@ public class NewJks extends JFrame {
                 x500Name, serial, start, end, x500Name, keyPair.getPublic()
         );
 
-        ContentSigner signer = new JcaContentSignerBuilder(SIGNATURE_ALGORITHM).build(keyPair.getPrivate());
-        X509CertificateHolder holder = builder.build(signer);
+        // 指定BC提供者，不自动探测，提速
+        ContentSigner signer = new JcaContentSignerBuilder(SIGNATURE_ALGORITHM)
+                .setProvider(BouncyCastleProvider.PROVIDER_NAME)
+                .build(keyPair.getPrivate());
 
-        return new JcaX509CertificateConverter().getCertificate(holder);
+        return new JcaX509CertificateConverter()
+                .setProvider(BouncyCastleProvider.PROVIDER_NAME)
+                .getCertificate(builder.build(signer));
     }
 
     private String bytes2Hex(byte[] bytes, boolean upper, boolean colon) {
