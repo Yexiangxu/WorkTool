@@ -11,8 +11,11 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Pure1ToPure2 {
     private static String project = "zzhx";
@@ -76,8 +79,7 @@ public class Pure1ToPure2 {
         }
 
         if (sourceSetBlock != null) {
-            System.out.println("✅ 成功提取 sourceSets：\n" + sourceSetBlock);
-            System.out.println("✅ 成功提取 bBuild=" + bBuild+",projectName="+projectName+"✅ 成功提取 sourceSets=" + sourceSetBlock);
+            System.out.println("✅ 成功提取 sourceSetBlock：\n" + sourceSetBlock);
             insertSourceSetToBuildGradle(bBuild, projectName, sourceSetBlock);
         } else {
             System.err.println("⚠️ 未找到 sourceSets 配置，跳过");
@@ -117,78 +119,49 @@ public class Pure1ToPure2 {
         }
         return null;
     }
-    // 【100% 匹配你的 build.gradle 格式，绝对能写入】
-    private static void insertSourceSetToBuildGradle(File bBuild, String name, String block) throws Exception {
-        List<String> lines = Files.readAllLines(bBuild.toPath());
 
-        // 1. 检查是否已经存在
-        for (String line : lines) {
-            if (line.trim().startsWith(name + " {")) {
-                System.out.println("✅ sourceSets 已存在，跳过");
-                return;
-            }
-        }
-
-        // 2. 强制找你的 sourceSets 结构（完全匹配你真实的文件格式）
-        int insertAt = -1;
-        for (int i = 0; i < lines.size(); i++) {
-            String line = lines.get(i).trim();
-            // 严格匹配你文件里的格式：main { 之后插入
-            if (line.startsWith("main {")) {
-                insertAt = i + 3; // 插在 main 配置下面几行，完美位置
-                break;
-            }
-        }
-
-        if (insertAt == -1) {
-            System.err.println("⚠️ 未找到 main { 区域，无法插入");
-            return;
-        }
-
-        // 3. 直接插入你要的 zzhx 配置（不带任何多余缩进）
-        lines.add(insertAt, "        " + name + " {");
-        lines.add(insertAt + 1, "            java.srcDirs = ['../lib_flavors/src/' + copyRes.getFlavor() + '/java']");
-        lines.add(insertAt + 2, "            res.srcDirs = ['../lib_flavors/src/' + copyRes.getFlavor() + '/res']");
-        lines.add(insertAt + 3, "            manifest.srcFile '../lib_flavors/src/' + copyRes.getFlavor() + '/AndroidManifest.xml'");
-        lines.add(insertAt + 4, "            assets.srcDirs = ['../lib_flavors/src/' + copyRes.getFlavor() + '/assets']");
-        lines.add(insertAt + 5, "        }");
-
-        // 4. 强制写入
-        Files.write(bBuild.toPath(), lines);
-
-        System.out.println("✅ sourceSets 已成功写入！！！");
-    }
-    // 【终极修复】提取 sourceSets 里的项目配置
+    // 【最终最终修复】只提取 sourceSets 下的 同级块，绝不嵌套进 main 内部
     private static String extractSourceSetBlock(File buildGradle, String flavorName) throws Exception {
         try (BufferedReader br = new BufferedReader(new FileReader(buildGradle))) {
             String line;
-            boolean foundSourceSets = false;
+            boolean inSourceSets = false;
             boolean collecting = false;
-            int braces = 0;
+            int braceCount = 0;
             StringBuilder block = new StringBuilder();
 
             while ((line = br.readLine()) != null) {
-                String t = line.trim();
+                String trim = line.trim();
+                String rawLine = line;
 
-                // 找到 sourceSets 区块
-                if (t.contains("sourceSets")) {
-                    foundSourceSets = true;
-                }
-
-                // 在 sourceSets 区块内，开始匹配我们要的 xxx {
-                if (foundSourceSets && !collecting && t.startsWith(flavorName + " {")) {
-                    collecting = true;
-                    braces = 1;
-                    block.append(line).append("\n");
+                // 进入 sourceSets
+                if (!inSourceSets && trim.startsWith("sourceSets")) {
+                    inSourceSets = true;
                     continue;
                 }
 
-                // 收集区块内容
+                // 在 sourceSets 内部，寻找目标块（必须是 sourceSets 直接子节点）
+                if (inSourceSets && !collecting) {
+                    // 匹配： zzhx {
+                    if (trim.matches(flavorName + "\\s*\\{")) {
+                        collecting = true;
+                        block.append(rawLine).append("\n");
+                        braceCount = 1;
+                        continue;
+                    }
+                }
+
+                // 收集块内容，直到自己的 } 闭合
                 if (collecting) {
-                    block.append(line).append("\n");
-                    if (t.contains("{")) braces++;
-                    if (t.contains("}")) braces--;
-                    if (braces == 0) {
+                    block.append(rawLine).append("\n");
+
+                    // 只统计自己括号，不干扰外部
+                    for (char c : rawLine.toCharArray()) {
+                        if (c == '{') braceCount++;
+                        if (c == '}') braceCount--;
+                    }
+
+                    // 闭合就停止
+                    if (braceCount == 0) {
                         return block.toString().trim();
                     }
                 }
@@ -196,6 +169,68 @@ public class Pure1ToPure2 {
         }
         return null;
     }
+
+    private static void insertSourceSetToBuildGradle(File bBuild, String name, String block) throws Exception {
+        List<String> lines = Files.readAllLines(bBuild.toPath());
+
+        // 1. 检查 sourceSets 内部是否已存在
+        boolean inSourceSets = false;
+        boolean alreadyExists = false;
+        int sourceSetsOpenLine = -1;
+        int sourceSetsCloseLine = -1;
+        int braceDepth = 0;
+
+        for (int i = 0; i < lines.size(); i++) {
+            String line = lines.get(i).trim();
+            if (line.startsWith("sourceSets")) {
+                inSourceSets = true;
+                sourceSetsOpenLine = i;
+                braceDepth = 1;
+                continue;
+            }
+
+            if (inSourceSets) {
+                for (char c : line.toCharArray()) {
+                    if (c == '{') braceDepth++;
+                    if (c == '}') braceDepth--;
+                }
+                if (braceDepth == 0) {
+                    sourceSetsCloseLine = i;
+                    inSourceSets = false;
+                }
+                if (line.startsWith(name + " {")) {
+                    alreadyExists = true;
+                }
+            }
+        }
+
+        if (alreadyExists) {
+            System.out.println("✅ sourceSets 内部 " + name + " 已存在，跳过");
+            return;
+        }
+        if (sourceSetsCloseLine == -1) {
+            System.err.println("⚠️ 无法找到 sourceSets 闭合 }");
+            return;
+        }
+
+        // ==========================
+        // 【真正正确】插入到 sourceSets 最后 } 前面
+        // ==========================
+        List<String> toAdd = new ArrayList<>();
+        toAdd.add("");
+        toAdd.add("    " + name + " {");
+        toAdd.add("        java.srcDirs = ['../lib_flavors/src/' + copyRes.getFlavor() + '/java']");
+        toAdd.add("        res.srcDirs = ['../lib_flavors/src/' + copyRes.getFlavor() + '/res']");
+        toAdd.add("        manifest.srcFile '../lib_flavors/src/' + copyRes.getFlavor() + '/AndroidManifest.xml'");
+        toAdd.add("        assets.srcDirs = ['../lib_flavors/src/' + copyRes.getFlavor() + '/assets']");
+        toAdd.add("    }");
+
+        lines.addAll(sourceSetsCloseLine, toAdd);
+        Files.write(bBuild.toPath(), lines);
+        System.out.println("✅ 已平级插入到 sourceSets —— 和 main 同级！");
+    }
+
+
 
 
     // 提取完整 {} 块
