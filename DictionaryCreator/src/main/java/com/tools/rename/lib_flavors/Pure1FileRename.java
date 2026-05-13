@@ -1,4 +1,4 @@
-package com.lazyxu.renamefile;
+package com.tools.rename.lib_flavors;
 import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -10,12 +10,12 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
-public class GlobalFileRenameTool {
+public class Pure1FileRename {
     // ====================== 你的配置（直接用这个）======================
-    private static final String TARGET_DIR = "D:\\work\\unified-k2\\lib_flavors\\src\\hqyd"; // 改成你的项目路径
-    private static final String OLD_PREFIX = "dlmf_";    // 旧资源前缀
+    private static final String TARGET_DIR = "D:\\work\\change\\pure1\\lib_flavors\\src\\zzhx"; // 改成你的项目路径
+    private static final String OLD_PREFIX = "zzhx_";    // 旧资源前缀
     private static final String NEW_PREFIX = "hqyd_";    // 新资源前缀
-    private static final String OLD_CLASS = "Dlmf";     // 旧类名
+    private static final String OLD_CLASS = "Zzhx";     // 旧类名
     private static final String NEW_CLASS = "Hqyd";     // 新类名
 
     private static final int THREADS = Runtime.getRuntime().availableProcessors() * 2;
@@ -23,7 +23,7 @@ public class GlobalFileRenameTool {
     private final ExecutorService executor = Executors.newFixedThreadPool(THREADS);
 
     public static void main(String[] args) {
-        new GlobalFileRenameTool().start();
+        new Pure1FileRename().start();
     }
 
     public void start() {

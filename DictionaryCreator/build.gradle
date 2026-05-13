@@ -11,7 +11,8 @@ repositories {
 }
 dependencies {
     implementation 'com.hankcs:hanlp:portable-1.8.2'
-
+//Java 原生没有自带解析、修改 JSON 文件的功能，读取 B 项目 project.json，在数组最前面插入新项目名、再格式化写回去
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.2'
 }
 jar {
     manifest {
@@ -21,5 +22,10 @@ jar {
 jar {
     manifest {
         attributes 'Main-Class': 'com.tools.creator.dictionary.ProguardDictionaryTool'
+    }
+}
+jar {
+    manifest {
+        attributes 'Main-Class': 'com.tools.rename.lib_flavors.Pure1FileRenameTool'
     }
 }
