@@ -18,7 +18,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class Pure1ToPure2 {
-    private static String project = "zzhx";
+    private static String project = "hksm";//zzhx
     private static String sourcePath = "D:\\work\\change\\pure1\\";
     private static String targetPath = "D:\\work\\unified-k2\\";
 
@@ -120,118 +120,188 @@ public class Pure1ToPure2 {
         return null;
     }
 
-    // 【最终最终修复】只提取 sourceSets 下的 同级块，绝不嵌套进 main 内部
     private static String extractSourceSetBlock(File buildGradle, String flavorName) throws Exception {
-        try (BufferedReader br = new BufferedReader(new FileReader(buildGradle))) {
-            String line;
-            boolean inSourceSets = false;
-            boolean collecting = false;
-            int braceCount = 0;
-            StringBuilder block = new StringBuilder();
 
-            while ((line = br.readLine()) != null) {
-                String trim = line.trim();
-                String rawLine = line;
+        List<String> lines = Files.readAllLines(buildGradle.toPath());
 
-                // 进入 sourceSets
-                if (!inSourceSets && trim.startsWith("sourceSets")) {
-                    inSourceSets = true;
-                    continue;
-                }
-
-                // 在 sourceSets 内部，寻找目标块（必须是 sourceSets 直接子节点）
-                if (inSourceSets && !collecting) {
-                    // 匹配： zzhx {
-                    if (trim.matches(flavorName + "\\s*\\{")) {
-                        collecting = true;
-                        block.append(rawLine).append("\n");
-                        braceCount = 1;
-                        continue;
-                    }
-                }
-
-                // 收集块内容，直到自己的 } 闭合
-                if (collecting) {
-                    block.append(rawLine).append("\n");
-
-                    // 只统计自己括号，不干扰外部
-                    for (char c : rawLine.toCharArray()) {
-                        if (c == '{') braceCount++;
-                        if (c == '}') braceCount--;
-                    }
-
-                    // 闭合就停止
-                    if (braceCount == 0) {
-                        return block.toString().trim();
-                    }
-                }
-            }
-        }
-        return null;
-    }
-
-    private static void insertSourceSetToBuildGradle(File bBuild, String name, String block) throws Exception {
-        List<String> lines = Files.readAllLines(bBuild.toPath());
-
-        // 1. 检查 sourceSets 内部是否已存在
         boolean inSourceSets = false;
-        boolean alreadyExists = false;
-        int sourceSetsOpenLine = -1;
-        int sourceSetsCloseLine = -1;
-        int braceDepth = 0;
 
-        for (int i = 0; i < lines.size(); i++) {
-            String line = lines.get(i).trim();
-            if (line.startsWith("sourceSets")) {
+        boolean collecting = false;
+
+        int sourceSetsDepth = 0;
+
+        int blockDepth = 0;
+
+        StringBuilder block = new StringBuilder();
+
+        for (String line : lines) {
+
+            String trim = line.trim();
+
+            // =============================
+            // 进入 sourceSets
+            // =============================
+            if (!inSourceSets && trim.startsWith("sourceSets")) {
+
                 inSourceSets = true;
-                sourceSetsOpenLine = i;
-                braceDepth = 1;
-                continue;
+
+                sourceSetsDepth = 0;
             }
 
+            // sourceSets 深度
             if (inSourceSets) {
+
                 for (char c : line.toCharArray()) {
-                    if (c == '{') braceDepth++;
-                    if (c == '}') braceDepth--;
+
+                    if (c == '{') sourceSetsDepth++;
+
+                    if (c == '}') sourceSetsDepth--;
                 }
-                if (braceDepth == 0) {
-                    sourceSetsCloseLine = i;
+
+                // sourceSets 已结束
+                if (sourceSetsDepth == 0) {
+
                     inSourceSets = false;
                 }
-                if (line.startsWith(name + " {")) {
-                    alreadyExists = true;
+            }
+
+            // =============================
+            // 找到目标 block
+            // =============================
+            if (inSourceSets
+                    && !collecting
+                    && trim.matches(flavorName + "\\s*\\{")) {
+
+                collecting = true;
+
+                blockDepth = 0;
+            }
+
+            // =============================
+            // 收集 block
+            // =============================
+            if (collecting) {
+
+                block.append(line).append("\n");
+
+                for (char c : line.toCharArray()) {
+
+                    if (c == '{') blockDepth++;
+
+                    if (c == '}') blockDepth--;
+                }
+
+                if (blockDepth == 0) {
+
+                    return block.toString().trim();
                 }
             }
         }
 
-        if (alreadyExists) {
-            System.out.println("✅ sourceSets 内部 " + name + " 已存在，跳过");
-            return;
-        }
-        if (sourceSetsCloseLine == -1) {
-            System.err.println("⚠️ 无法找到 sourceSets 闭合 }");
-            return;
-        }
-
-        // ==========================
-        // 【真正正确】插入到 sourceSets 最后 } 前面
-        // ==========================
-        List<String> toAdd = new ArrayList<>();
-        toAdd.add("");
-        toAdd.add("    " + name + " {");
-        toAdd.add("        java.srcDirs = ['../lib_flavors/src/' + copyRes.getFlavor() + '/java']");
-        toAdd.add("        res.srcDirs = ['../lib_flavors/src/' + copyRes.getFlavor() + '/res']");
-        toAdd.add("        manifest.srcFile '../lib_flavors/src/' + copyRes.getFlavor() + '/AndroidManifest.xml'");
-        toAdd.add("        assets.srcDirs = ['../lib_flavors/src/' + copyRes.getFlavor() + '/assets']");
-        toAdd.add("    }");
-
-        lines.addAll(sourceSetsCloseLine, toAdd);
-        Files.write(bBuild.toPath(), lines);
-        System.out.println("✅ 已平级插入到 sourceSets —— 和 main 同级！");
+        return null;
     }
+    private static void insertSourceSetToBuildGradle(
+            File bBuild,
+            String name,
+            String block
+    ) throws Exception {
 
+        List<String> lines = Files.readAllLines(bBuild.toPath());
 
+        boolean inSourceSets = false;
 
+        int braceDepth = 0;
+
+        int insertPosition = -1;
+
+        boolean alreadyExists = false;
+
+        for (int i = 0; i < lines.size(); i++) {
+
+            String original = lines.get(i);
+
+            String trim = original.trim();
+
+            // =============================
+            // 进入 sourceSets
+            // =============================
+            if (!inSourceSets && trim.startsWith("sourceSets")) {
+
+                inSourceSets = true;
+
+                braceDepth = 0;
+            }
+
+            // =============================
+            // sourceSets 内部
+            // =============================
+            if (inSourceSets) {
+
+                for (char c : original.toCharArray()) {
+
+                    if (c == '{') braceDepth++;
+
+                    if (c == '}') braceDepth--;
+                }
+
+                // 已存在
+                if (trim.matches(name + "\\s*\\{")) {
+
+                    alreadyExists = true;
+                }
+
+                // sourceSets 结束
+                if (braceDepth == 0) {
+
+                    insertPosition = i;
+
+                    inSourceSets = false;
+                }
+            }
+        }
+
+        // =============================
+        // 已存在
+        // =============================
+        if (alreadyExists) {
+
+            System.out.println("✅ sourceSets 内已存在 " + name);
+
+            return;
+        }
+
+        // =============================
+        // 找不到
+        // =============================
+        if (insertPosition == -1) {
+
+            System.err.println("⚠️ 找不到 sourceSets");
+
+            return;
+        }
+
+        // =============================
+        // 保持原始格式插入
+        // =============================
+
+        List<String> insertLines = new ArrayList<>();
+
+        insertLines.add("");
+
+        String[] blockLines = block.split("\n");
+
+        for (String line : blockLines) {
+
+            // 保留原始缩进
+            insertLines.add(line);
+        }
+
+        lines.addAll(insertPosition, insertLines);
+
+        Files.write(bBuild.toPath(), lines);
+
+        System.out.println("✅ sourceSets 插入完成（完美保留格式）");
+    }
 
     // 提取完整 {} 块
     private static String extractBlock(StringBuilder fullContent, String name) {
