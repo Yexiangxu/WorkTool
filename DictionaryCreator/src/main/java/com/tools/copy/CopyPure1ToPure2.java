@@ -14,10 +14,8 @@ import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
-public class Pure1ToPure2 {
+public class CopyPure1ToPure2 {
     private static String project = "hksm";//zzhx
     private static String sourcePath = "D:\\work\\change\\pure1\\";
     private static String targetPath = "D:\\work\\unified-k2\\";
@@ -46,12 +44,110 @@ public class Pure1ToPure2 {
             System.out.println("\n------------------- 开始copy项目内的lib_flavors -------------------");
             copyAnyFileOrFolder(flavorsPath, flavorsTargetPath);
 
+            // ========== 【你要的新功能】同步 dependencies 中项目专属依赖 ==========
+            syncProjectDependencies(sourcePath, targetPath, project);
+
             System.out.println("✅ 全部执行完成！");
+            CodeReplace.main(null);
         } catch (Exception e) {
             System.err.println("❌ 执行失败：" + e.getMessage());
             e.printStackTrace();
         }
     }
+
+    // ====================== 【新增核心方法】同步 dependencies 里的项目专属依赖 ======================
+    private static void syncProjectDependencies(String sourceRoot, String targetRoot, String projectName) throws Exception {
+        System.out.println("\n------------------- 开始同步 dependencies 项目专属依赖 -------------------");
+        File aBuild = new File(sourceRoot + "app", "build.gradle");
+        File bBuild = new File(targetRoot + "app", "build.gradle");
+
+        if (!aBuild.exists() || !bBuild.exists()) {
+            System.err.println("⚠️ app/build.gradle 文件不存在，跳过依赖同步");
+            return;
+        }
+
+        // 1. 提取 A 中 以 projectNameImplementation / projectNameApi 开头的依赖行
+        List<String> dependencyLines = extractProjectDependencies(aBuild, projectName);
+        if (dependencyLines.isEmpty()) {
+            System.out.println("⚠️ 未找到 " + projectName + " 相关依赖，跳过");
+            return;
+        }
+        System.out.println("✅ 找到 " + projectName + " 依赖共 " + dependencyLines.size() + " 行：");
+        dependencyLines.forEach(System.out::println);
+
+        // 2. 插入到 B 的 dependencies 中
+        insertProjectDependenciesToB(bBuild, projectName, dependencyLines);
+        System.out.println("✅ dependencies 项目依赖同步完成！");
+    }
+
+    /**
+     * 提取 A 中 以 项目名+Implementation / 项目名+Api 开头的依赖
+     */
+    private static List<String> extractProjectDependencies(File buildGradle, String projectName) throws Exception {
+        List<String> result = new ArrayList<>();
+        List<String> lines = Files.readAllLines(buildGradle.toPath());
+        boolean inDependencies = false;
+
+        for (String line : lines) {
+            String trim = line.trim();
+            if (trim.startsWith("dependencies {")) {
+                inDependencies = true;
+                continue;
+            }
+            if (inDependencies && trim.startsWith("}")) {
+                break;
+            }
+            if (inDependencies) {
+                // 匹配：hksmImplementation  /  hksmApi  /  hksmApi
+                if (trim.startsWith(projectName + "Implementation") || trim.startsWith(projectName + "Api") || trim.startsWith(projectName + "api")) {
+                    result.add(line); // 保留原始缩进和格式
+                }
+            }
+        }
+        return result;
+    }
+
+    /**
+     * 终极安全版：插入到 dependencies { 下面第一行（绝对不会乱）
+     */
+    private static void insertProjectDependenciesToB(File bBuild, String projectName, List<String> insertLines) throws Exception {
+        List<String> lines = Files.readAllLines(bBuild.toPath());
+
+        // 检查是否已存在
+        for (String line : lines) {
+            String trim = line.trim();
+            if (trim.startsWith(projectName + "Implementation") || trim.startsWith(projectName + "Api")) {
+                System.out.println("✅ dependencies 已存在，跳过");
+                return;
+            }
+        }
+
+        // 找到 dependencies { 这一行
+        int insertPos = -1;
+        for (int i = 0; i < lines.size(); i++) {
+            if (lines.get(i).trim().startsWith("dependencies {")) {
+                insertPos = i + 1; // 插入到下一行 = 第一行
+                break;
+            }
+        }
+
+        if (insertPos == -1) {
+            System.err.println("⚠️ 找不到 dependencies");
+            return;
+        }
+
+        // 插入：空行 + 依赖
+        lines.add(insertPos, "");
+        for (String s : insertLines) {
+            lines.add(insertPos + 1, s);
+        }
+
+        Files.write(bBuild.toPath(), lines);
+        System.out.println("✅ 成功插入到 dependencies 第一行！");
+    }
+
+
+    // ====================== 以下是你原有代码，完全不动 ======================
     private static void syncBuildGradleConfig(String sourceRoot, String targetRoot, String projectName) throws Exception {
         System.out.println("\n------------------- 开始同步 build.gradle 配置 -------------------");
         File aBuild = new File(sourceRoot+"app","build.gradle");

@@ -20,6 +20,9 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
+/**
+ * 可视化工具
+ */
 public class Pure1FileRenameTool extends JFrame {
     private static final String DIR_HINT = "请选择要更换的lib_flavors项目地址";
     private static final String OLD_PREFIX_HINT = "请输入res下要更换的前缀 eg：zzhx_";
