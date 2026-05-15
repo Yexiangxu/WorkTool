@@ -1,4 +1,6 @@
-package com.tools.creator;
+package com.tools.creator.dictionary;
+
+import com.tools.creator.dictionary.utils.DateUtils;
 
 import java.io.File;
 import java.io.FileOutputStream;

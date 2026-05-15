@@ -1,4 +1,4 @@
-package com.tools.creator;
+package com.tools.creator.dictionary.utils;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -162,7 +162,6 @@ public class DateUtils {
 		timeList.add(minute);
 		timeList.add(second);
 		timeList.add(millisecond);
-		Log.show("时间详情：" + timeList);
 		return timeList;
 	}
 

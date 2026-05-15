@@ -40,7 +40,10 @@ public class CodeReplace {
                 rootPath + "/vest_base/src",
                 rootPath + "/lib_flavors/src/" + appName
         };
+        replace(scanDirs);
 
+    }
+    private static void replace(String[] scanDirs){
         System.out.println("===== 开始批量替换代码 =====");
         for (String dir : scanDirs) {
             File file = new File(dir);

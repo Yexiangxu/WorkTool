@@ -1,0 +1,3 @@
+KnewActivity
+KnewApplication
+KnewFragment
