@@ -1,0 +1,3 @@
+KarActivity
+KarApplication
+KarFragment

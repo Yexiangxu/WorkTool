@@ -13,6 +13,6 @@ dependencies {
 
 jar {
     manifest {
-        attributes 'Main-Class': 'com.lazyxu.renamehelp.qrename.QRenameBackMain'
+        attributes 'Main-Class': 'com.lazyxu.renamehelp.qrenameback.QRenameBackMain'
     }
 }

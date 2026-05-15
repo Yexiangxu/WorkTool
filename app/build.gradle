@@ -17,28 +17,28 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
-    signingConfigs {
-        config {
-            keyAlias "dlxz"
-            keyPassword "qwertyuiop"  //签名密码
-            storeFile file('dlxz.jks')
-            storePassword "qwertyuiop"
-
-        }
-    }
+//    signingConfigs {
+//        config {
+//            keyAlias "dlxz"
+//            keyPassword "qwertyuiop"  //签名密码
+//            storeFile file('dlxz.jks')
+//            storePassword "qwertyuiop"
+//
+//        }
+//    }
 
     buildTypes {
         release {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.config
+//            signingConfig signingConfigs.config
         }
         debug {
             minifyEnabled false
             shrinkResources false
 //            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.config
+//            signingConfig signingConfigs.config
         }
     }
 

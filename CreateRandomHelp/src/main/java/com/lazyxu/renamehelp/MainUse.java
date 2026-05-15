@@ -7,11 +7,9 @@ package com.lazyxu.renamehelp;
 public class MainUse {
 
 
-    private static final String name =   "xjwf2";
 
-    private static final String packageName = "com.mx.xunjwf";
 
     public static void main(String[] args) {
-        FileUtils.createDictionaryFile(name,packageName);
+        FileUtils.createDictionaryFile();
     }
 }

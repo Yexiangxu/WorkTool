@@ -14,37 +14,14 @@ import java.util.Random;
  * FIXME
  */
 public class FileUtils {
-//    private static String importPath="com.bytedance.sdk.ss.stub.MLandActivity";//商业化   590
-//    private static String activityName="MLandActivity";
+    private static String activityName = "StandYaActivity";
+    private static String importPath = "com.bytedance.sdk.ya." + activityName ;//商业化 609
+    private static String themeName = "KingBkStyle";
+    private static final String name = "bkks";
+    private static final String packageName = "com.scz.bingkkws";
 
-//    private static String importPath="com.bytedance.sdk.no.StandActivity";//商业化 5.9.2  商业化 5.9.4
-//    private static String activityName="StandActivity";
-//    private static String themeName="EmOqyStyle";
-
-//    private static String importPath="com.bytedance.sdk.wy.StandWyActivity";//商业化 5.9.2  商业化 5.9.4
-//    private static String activityName="StandWyActivity";
-//    private static String themeName="EmWyyStyle";
-
-//    private static String importPath="com.bytedance.sdk.wy.StandWyActivity";//商业化 5.9.7
-//    private static String activityName="StandWyActivity";
-//    private static String themeName="EmWyyStyle";
-
-//    private static String importPath="com.bytedance.sdk.ik.StandIkActivity";//商业化 603
-//    private static String activityName="StandIkActivity";
-//    private static String themeName="EmIkyStyle";
-
-
-    private static String importPath="com.bytedance.sdk.uw.StandUwActivity";//商业化 609
-    private static String activityName="StandUwActivity";
-    private static String themeName="EmUwyStyle";
-
-
-
-
-
-
-    public static void createDictionaryFile(String name, String packageName) {
-        String path = "lib_flavors" + File.separator + "src" + File.separator + name + File.separator + "java" + File.separator + packageName.replace('.', File.separatorChar)+ File.separator + "activity";
+    public static void createDictionaryFile() {
+        String path = "lib_flavors" + File.separator + "src" + File.separator + name + File.separator + "java" + File.separator + packageName.replace('.', File.separatorChar) + File.separator + "activity";
         File directory = new File(path);
         if (!directory.exists()) {
             boolean created = directory.mkdirs();
@@ -57,7 +34,7 @@ public class FileUtils {
             return;
         }
         StringBuilder fileNameAll = new StringBuilder();
-        StringBuilder androidManifestItmesBuilder=new StringBuilder();
+        StringBuilder androidManifestItmesBuilder = new StringBuilder();
 
         try {
 //            File fileAndroidManifest = new File("D:\\worktools\\MyTest\\AndroidManifest.xml");
@@ -79,8 +56,8 @@ public class FileUtils {
                 File file = new File(directory, fileName);
                 file.createNewFile();
                 String fileContent = "package " + packageName + ".activity;\n\n" +
-                        "import "+importPath+";\n\n" +
-                        "public class " + xxxActivity + " extends "+activityName+" {\n\n" +
+                        "import " + importPath + ";\n\n" +
+                        "public class " + xxxActivity + " extends " + activityName + " {\n\n" +
                         "}\n";
 
                 // 创建文件并写入内容
@@ -89,11 +66,11 @@ public class FileUtils {
                 writerActivity.close();
 
 
-                String androidManifestItme=
+                String androidManifestItme =
                         "        <activity\n" +
                                 "            android:name=\"" + packageName + ".activity." + xxxActivity + "\"\n" +
                                 "            android:exported=\"true\"\n" +
-                                "            android:theme=\"@style/"+themeName+"\"\n" +
+                                "            android:theme=\"@style/" + themeName + "\"\n" +
                                 "            android:taskAffinity=\"" + packageName + ".activity." + capitalizeFirstLetter(name) + "Activity\"\n" +
                                 "            android:windowSoftInputMode=\"adjustResize|stateHidden\" />\n";
                 androidManifestItmesBuilder.append(androidManifestItme);
@@ -101,12 +78,11 @@ public class FileUtils {
             if (!fileAndroidManifestExit) {
                 androidManifestItmesBuilder.append("    </application>\n" +
                         "</manifest>");
-            }else {
+            } else {
                 // 读取 AndroidManifest.xml 文件内容
                 BufferedReader reader = new BufferedReader(new FileReader(fileAndroidManifest));
                 String line;
-                System.out.println("line=11"+reader.readLine() );
-
+                System.out.println("line=11" + reader.readLine());
 
 
                 boolean applicationTagFound = false;

@@ -14,7 +14,7 @@ public class MyClass {
 //    private static String path = "F:\\ZMGit\\android-libs\\lib-realization\\lib_realization\\src\\main\\res\\drawable-xxhdpi";
 //    private static String path = "C:\\Users\\Administrator\\Desktop\\圣经素材\\内容\\文章\\文章-英语-json.xls";
 //    private static String path = "C:\\Users\\Administrator\\Desktop\\圣经素材\\内容\\文章\\文章-音频-重命名";
-    private static String path = "D:\\work\\lib-realization\\lib_realization\\src\\main\\res\\drawable-xxhdpi";
+    private static String path = "D:\\work\\pure1\\lib_flavors\\src\\kdjb";
 
 //    private static String path = "C:\\Users\\Administrator\\Desktop\\圣经素材\\内容\\文章\\文章-图片-重命名";
 
