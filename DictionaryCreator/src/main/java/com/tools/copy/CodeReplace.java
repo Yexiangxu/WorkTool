@@ -21,15 +21,23 @@ public class CodeReplace {
     };
 
     static {
+        //=============兼容纯净包 和投放包 类所在目录不同问题==================
         REPLACE_MAP.put("com.google.mate.push.PurApplication", "com.larg.argrg.erg.utils.KarApplication");
-        REPLACE_MAP.put("PurApplication", "KarApplication");
         REPLACE_MAP.put(".constant.Constants.MODULE_MINE_ABOUT", ".configs.MODULE_MINE_ABOUT");
         REPLACE_MAP.put(".constant.H5", ".configs.H5");
+        //===================================================
+        //正常纯净包都是从主分支复制过来，所以com.hyx.hxxji为固定包名，如果是_xxx分支拉过来的，要将 com.hyx.hxxji替换为xxx项目的包名
+        //要替换的包名更换为你当前分支的包名
+
+        REPLACE_MAP.put("com.hyx.hxxji", "com.tl.xchicx");
+
+         //========================下面正常左边都是纯净包的，不需要更换，右边换成 新项目的 ========================
+        REPLACE_MAP.put("PurApplication", "KarApplication");
         REPLACE_MAP.put("PuFragment", "KarFragment");
+        REPLACE_MAP.put("PuActivity", "KarActivity");
         REPLACE_MAP.put("PuBaseApplication", "KarApplication");
-        REPLACE_MAP.put("com.google.mate.push", "com.larg.argrg.erg");
-        REPLACE_MAP.put("com.google.helper", "com.google.takecare");
-        REPLACE_MAP.put("com.hyx.hxxji", "com.xwc.huiqyd");
+        REPLACE_MAP.put("com.google.mate.push", "com.larg.argrg.erg");//base下文件夹名路径
+        REPLACE_MAP.put("com.google.helper", "com.google.takecare");//base下包名
     }
 
     // 【对外方法】
