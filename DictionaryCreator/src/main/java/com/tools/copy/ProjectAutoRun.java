@@ -6,7 +6,7 @@ package com.tools.copy;
 public class ProjectAutoRun {
 
     // ====================== 【全局统一配置】 ======================
-    public static final String APP_NAME = "zzhx";        // 模块名
+    public static final String APP_NAME = "huix";        // 模块名
     public static final String SOURCE_PATH = "D:\\work\\change\\pure1";  // 源项目
     public static final String TARGET_PATH = "D:\\work\\unified-k2";     // 目标项目
 

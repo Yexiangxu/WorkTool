@@ -25,6 +25,10 @@ public class CodeReplace {
         REPLACE_MAP.put("com.google.mate.push.PurApplication", "com.larg.argrg.erg.utils.KarApplication");
         REPLACE_MAP.put(".constant.Constants.MODULE_MINE_ABOUT", ".configs.MODULE_MINE_ABOUT");
         REPLACE_MAP.put(".constant.H5", ".configs.H5");
+        REPLACE_MAP.put("POLICY_DOMAIN_NAME", "POLICY_AGREEMENT_DOMAIN_NAME");
+        REPLACE_MAP.put("H5_BASE_DOMAIN_NAME", "H5_BASE_BUSINESS_DOMAIN_NAME");
+        REPLACE_MAP.put(".router.", ".utils.");
+
         //===================================================
         //正常纯净包都是从主分支复制过来，所以com.hyx.hxxji为固定包名，如果是_xxx分支拉过来的，要将 com.hyx.hxxji替换为xxx项目的包名
         //要替换的包名更换为你当前分支的包名
@@ -36,6 +40,8 @@ public class CodeReplace {
         REPLACE_MAP.put("PuFragment", "KarFragment");
         REPLACE_MAP.put("PuActivity", "KarActivity");
         REPLACE_MAP.put("PuBaseApplication", "KarApplication");
+        REPLACE_MAP.put("ZFRouter", "KueRouter");
+
         REPLACE_MAP.put("com.google.mate.push", "com.larg.argrg.erg");//base下文件夹名路径
         REPLACE_MAP.put("com.google.helper", "com.google.takecare");//base下包名
     }

@@ -13,11 +13,11 @@ import java.util.concurrent.TimeUnit;
 
 public class Pure1FileRename {
     // ====================== 你的配置（直接用这个）======================
-    private static final String TARGET_DIR = "D:\\work\\change\\pure1\\lib_flavors\\src\\zzhx"; // 改成你的项目路径
-    private static final String OLD_PREFIX = "abhx_";    // 旧资源前缀
-    private static final String NEW_PREFIX = "zzhx_";    // 新资源前缀
-    private static final String OLD_CLASS = "Abhx";     // 旧类名
-    private static final String NEW_CLASS = "Zzhx";     // 新类名
+    private static final String TARGET_DIR = "D:\\work\\pure1\\lib_flavors\\src\\mxxx"; // 改成你的项目路径
+    private static final String OLD_PREFIX = "xlj_";    // 旧资源前缀
+    private static final String NEW_PREFIX = "mxxx_";    // 新资源前缀
+    private static final String OLD_CLASS = "Xlj";     // 旧类名
+    private static final String NEW_CLASS = "Mxxx";     // 新类名
 
     private static final int THREADS = Runtime.getRuntime().availableProcessors() * 2;
     private final Set<String> PROCESSED = new HashSet<>();
