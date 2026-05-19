@@ -33,13 +33,12 @@ public class CopyPure1ToPure2 {
             System.out.println("\n------------------- 开始 copy 项目 -------------------");
             copyAnyFileOrFolder(sourceFullPath, targetFullPath);
             addProjectToJson(projectJsonPath, project);
+            addProjectToDevEnv(targetPath, project);
             syncJenkinsNameMap(sourcePath, targetPath, project);
             syncBuildGradleConfig(sourcePath, targetPath, project);
-
             System.out.println("\n------------------- 开始 copy lib_flavors -------------------");
             copyAnyFileOrFolder(flavorsPath, flavorsTargetPath);
             syncProjectDependencies(sourcePath, targetPath, project);
-
             System.out.println("\n✅ 复制任务全部完成！");
         } catch (Exception e) {
             throw new RuntimeException(e);
@@ -511,5 +510,39 @@ public class CopyPure1ToPure2 {
         }
         mapper.writerWithDefaultPrettyPrinter().writeValue(jsonFile, newArray);
         System.out.println("✅ project.json 已添加：" + newProject);
+    }
+    public static void addProjectToDevEnv(String gradlePath, String newProject) throws IOException {
+
+        System.out.println("\n------------------- 开始同步 dev_env.gradle -------------------");
+        File gradleFile = new File(gradlePath + "app", "dev_env.gradle");
+        System.out.println("\n dev_env.gradle="+gradleFile.getAbsolutePath());
+        if (!gradleFile.exists()) {
+            System.err.println("⚠️ dev_env.gradle 不存在：" + gradleFile.getAbsolutePath());
+            return;
+        }
+
+        List<String> lines = Files.readAllLines(gradleFile.toPath());
+        boolean modified = false;
+
+        for (int i = 0; i < lines.size(); i++) {
+            String line = lines.get(i);
+
+            if (line.contains("String name")) {
+                // 替换引号里面的内容
+                String newLine = line.replaceAll("\".*?\"", "\"" + newProject + "\"");
+                lines.set(i, newLine);
+                modified = true;
+                System.out.println("✅ 已将 name 修改为：" + newProject);
+                break;
+            }
+        }
+
+        if (!modified) {
+            System.err.println("⚠️ 未找到 'String name' 行，无法修改 dev_env.gradle");
+            return;
+        }
+
+        Files.write(gradleFile.toPath(), lines);
+        System.out.println("✅ dev_env.gradle 同步完成！");
     }
 }
