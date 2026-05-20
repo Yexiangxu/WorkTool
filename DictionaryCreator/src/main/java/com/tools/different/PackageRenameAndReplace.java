@@ -25,21 +25,25 @@ import java.util.Map;
 public class PackageRenameAndReplace {
 
     public static final String ROOT_PATH = "D:\\work\\unified-k2";//项目根目录
-    public static final String VERSION = "1.9.2-2.0.001";//马甲包版本号
-    public static final String BEGIN = "Knew";//类名前缀
+    public static final String VERSION = "1.0.920-2.0.001";//马甲包版本号
+    public static final String BEGIN = "Knw";//类名前缀
 
     private static final Map<String, String> PACKAGE_REPLACE_MAP = new LinkedHashMap<>();
 
     static {
-        PACKAGE_REPLACE_MAP.put("com.google.takecare", "com.faceboo.takebook");
-        PACKAGE_REPLACE_MAP.put("com.android.ui.commo", "com.android.ui.szmodule");
-        PACKAGE_REPLACE_MAP.put("com.larg.argrg.erg", "com.aebe.ntsh.rthh");
-        PACKAGE_REPLACE_MAP.put("com.android.ui", "com.googl.newui");
+        PACKAGE_REPLACE_MAP.put("com.google.takecare", "com.google.feedback");
+        PACKAGE_REPLACE_MAP.put("com.android.ui.commo", "com.android.uibase.common");
+        PACKAGE_REPLACE_MAP.put("com.larg.argrg.erg", "com.arge.bbagr.plrgd");
+
     }
 
     private static final Map<String, String> FILE_NAME_REPLACE_MAP = new LinkedHashMap<>();
 
     static {
+        FILE_NAME_REPLACE_MAP.put("CMBitmapToGalleryEvent", BEGIN + "BitmapToGalleryEvent");
+        FILE_NAME_REPLACE_MAP.put("SysNotifyReceiver", BEGIN +"NotifyReceiver");
+        FILE_NAME_REPLACE_MAP.put("ZmWebViewClient", BEGIN +"WebViewClient");
+
         FILE_NAME_REPLACE_MAP.put("KarActivity", BEGIN + "Activity");
         FILE_NAME_REPLACE_MAP.put("KarApplication", BEGIN + "Application");
         FILE_NAME_REPLACE_MAP.put("KarFragment", BEGIN + "Fragment");
